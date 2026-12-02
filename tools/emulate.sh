@@ -11,6 +11,11 @@ fonts=${T3PAPER_FONTS:-$HOME/.cache/t3paper-fonts}
 # two emulators at once need two numbers, or the second app draws on the first one's screen.
 display=${T3PAPER_DISPLAY:-99}
 case "${1:-start}" in
+demo)  # the app against backend/demo: invented chats, no T3 server and no settings file needed (./build.sh demo first)
+  test -x dist/demo/t3paper-demo || { echo "Missing dist/demo/t3paper-demo: run ./build.sh demo" >&2; exit 1; }
+  demo_dir=${TMPDIR:-/tmp}/t3paper-demo-config; mkdir -p "$demo_dir"
+  printf '{"url": "http://127.0.0.1:%s", "token": "demo"}\n' "${T3PAPER_DEMO_PORT:-37730}" > "$demo_dir/config.json"
+  T3PAPER_CONFIG_DIR="$demo_dir" T3PAPER_DEMO=1 exec "$0" start ;;
 start)
   test -f "$config_dir/config.json" || { echo "Missing $config_dir/config.json" >&2; exit 1; }
   font_mount=()
@@ -19,12 +24,15 @@ start)
   else
     echo "Tablet font cache missing; using the image's Noto fonts." >&2
   fi
+  demo_mount=()
+  if [ -n "${T3PAPER_DEMO:-}" ]; then demo_mount=(-v "$PWD/dist/demo:/demo:ro"); fi
   mkdir -p "$shots"
   docker rm -f "$container" >/dev/null 2>&1 || true
   docker run -d --name "$container" --network host -e LANG=C.UTF-8 -e DISPLAY=":$display" -e XNUM="$display" -e T3PAPER_CONFIG=/cfg/config.json \
     -v "$config_dir:/cfg:ro" "${font_mount[@]}" -v "$PWD/dist/pc:/opt/appload/applications_root:ro" -v "$shots:/shots" -w /opt/appload \
     -e APP_ID="${APP_ID:-t3paper}" -e T3PAPER_BACKLIGHT=/tmp/backlight \
-    t3paper-tools sh -c 'mkdir -p /tmp/backlight/rm_frontlight; echo 2047 >/tmp/backlight/rm_frontlight/max_brightness;
+    -e DEMO="${T3PAPER_DEMO:-}" -e DEMO_PORT="${T3PAPER_DEMO_PORT:-37730}" "${demo_mount[@]}" \
+    t3paper-tools sh -c 'if [ -n "$DEMO" ]; then /demo/t3paper-demo -addr "127.0.0.1:$DEMO_PORT" & fi; mkdir -p /tmp/backlight/rm_frontlight; echo 2047 >/tmp/backlight/rm_frontlight/max_brightness;
       echo 819 >/tmp/backlight/rm_frontlight/brightness; rm -f /tmp/.X$XNUM-lock; Xvfb :$XNUM -screen 0 810x1080x24 >/dev/null 2>&1 & sleep 1; exec ./appload "$APP_ID"' >/dev/null ;;
 shot) docker exec "$container" import -window root "/shots/$2.png" && echo "$shots/$2.png" ;;
 click) docker exec "$container" xdotool mousemove "$2" "$3" click 1 ;;

@@ -12,6 +12,14 @@ if [ "${1:-}" = test ]; then
     golang:1.25 sh -c 'go vet ./... && go test ./...'
   exit
 fi
+if [ "${1:-}" = demo ]; then  # the stand-in T3 server with invented chats (backend/demo), for tools/emulate.sh demo
+  mkdir -p ~/.cache/t3paper-go dist/demo
+  docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e GOPATH=/cache/gopath -e GOCACHE=/cache/build \
+    -e CGO_ENABLED=0 -v ~/.cache/t3paper-go:/cache -v "$PWD/backend:/src" -v "$PWD/dist/demo:/out" -w /src \
+    golang:1.25 go build -trimpath -ldflags "-s -w" -o /out/t3paper-demo ./demo
+  echo "built dist/demo/t3paper-demo"
+  exit
+fi
 id=${APP_ID:-t3paper} name=${APP_NAME:-T3 Code}
 arch=arm64 out=dist/$id
 if [ "${1:-}" = pc ]; then arch=amd64 out=dist/pc/$id; fi
