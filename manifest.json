@@ -1,0 +1,8 @@
+{
+    "id": "t3paper",
+    "name": "T3 Code",
+    "loadsBackend": true,
+    "entry": "/ui/main.qml",
+    "supportsScaling": true,
+    "canHaveMultipleFrontends": false
+}

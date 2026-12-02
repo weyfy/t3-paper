@@ -1,0 +1,33 @@
+{
+ "snapshotSequence":43,
+ "projection":{
+  "thread":{"id":"running","title":"Example chat","projectId":"project","modelSelection":{"instanceId":"codex","model":"example"}},
+  "runs":[
+   {"id":"run-1","ordinal":1,"status":"completed","requestedAt":"2026-10-26T09:00:00Z","completedAt":"2026-10-26T09:01:00Z"},
+   {"id":"run-2","ordinal":2,"status":"running","requestedAt":"2026-10-26T10:00:00Z","startedAt":"2026-10-26T10:00:01Z"},
+   {"id":"run-3","ordinal":3,"status":"queued","queueHeld":true}
+  ],
+  "messages":[{"id":"hidden","role":"assistant","text":"Rolled back"}],
+  "runtimeRequests":[
+   {"id":"approval","kind":"permission","status":"pending","responseCapability":{"type":"live","providerSessionId":"session"}},
+   {"id":"question","kind":"user_input","status":"pending","responseCapability":{"type":"message"}},
+   {"id":"resolved","kind":"command","status":"resolved","responseCapability":{"type":"live"}},
+   {"id":"expired","kind":"command","status":"expired","responseCapability":{"type":"live"}},
+   {"id":"unavailable","kind":"command","status":"pending","responseCapability":{"type":"not_resumable","reason":"Restarted"}}
+  ],
+  "turnItems":[
+   {"id":"old-tool","type":"command_execution","ordinal":0,"runId":"run-1","input":"old command"},
+   {"id":"tool","type":"command_execution","ordinal":1,"runId":"run-2","input":"printf ok","title":"Run command","status":"running"},
+   {"id":"a","type":"approval_request","ordinal":2,"runId":"run-2","requestId":"approval","requestKind":"permission","prompt":"Allow the example?","options":[{"decision":"accept","label":"Allow"},{"decision":"decline","label":"Decline"}]},
+   {"id":"q","type":"user_input_request","ordinal":3,"runId":"run-2","requestId":"question","responseMode":"message","questions":[{"id":"choice","header":"Pick","question":"Which example?","options":[{"label":"One","description":"First","value":"one"}],"multiSelect":false,"allowCustomAnswer":true}]},
+   {"id":"r","type":"approval_request","ordinal":4,"requestId":"resolved"},
+   {"id":"e","type":"approval_request","ordinal":5,"requestId":"expired"},
+   {"id":"u","type":"approval_request","ordinal":6,"requestId":"unavailable"},
+   {"id":"missing","type":"approval_request","ordinal":7,"requestId":"missing"}
+  ],
+  "visibleTurnItems":[
+   {"position":1,"visibility":"local","sourceThreadId":"running","sourceItemId":"assistant","item":{"id":"assistant","messageId":"m2","type":"assistant_message","text":"ok","streaming":true,"startedAt":"2026-10-26T10:00:02Z"}},
+   {"position":0,"visibility":"inherited","sourceThreadId":"parent","sourceItemId":"user","item":{"id":"user","messageId":"m1","type":"user_message","text":"reply only: ok","startedAt":"2026-10-26T10:00:00Z"}}
+  ]
+ }
+}

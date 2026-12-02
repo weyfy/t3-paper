@@ -1,0 +1,14 @@
+{
+ "schemaVersion":2,"snapshotSequence":42,
+ "projects":[{"id":"project","title":"Example","defaultModelSelection":{"instanceId":"codex","model":"example"}}],
+ "archivedThreads":[],
+ "threads":[
+  {"id":"running","title":"Working","projectId":"project","status":"running","activityRunStatus":"running","activeRunId":"run-1","latestRunId":"run-1","latestRunRequestedAt":"2026-10-26T10:00:00Z","createdAt":"2026-10-26T09:00:00Z","updatedAt":"2026-10-26T10:00:00Z"},
+  {"id":"approval","title":"Permission","projectId":"project","status":"waiting","latestRunId":"run-2","pendingRuntimeRequest":{"id":"request-1","kind":"command","createdAt":"2026-10-26T10:00:00Z"}},
+  {"id":"question","title":"Question","projectId":"project","status":"waiting","pendingRuntimeRequest":{"id":"request-2","kind":"user_input","blocking":true}},
+  {"id":"background-question","title":"Working with question","projectId":"project","status":"running","pendingRuntimeRequest":{"id":"request-3","kind":"user_input","blocking":false}},
+  {"id":"settled","title":"Done","projectId":"project","status":"completed","settledOverride":"settled","settledAt":"2026-10-26T09:00:00Z"},
+  {"id":"failed","title":"Failed","projectId":"project","status":"failed","lastError":"Example failure"},
+  {"id":"archived","title":"Archived","projectId":"project","status":"idle","archivedAt":"2026-10-26T08:00:00Z"}
+ ]
+}
