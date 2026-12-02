@@ -13,6 +13,8 @@ already runs on your computer; it needs no server of its own and no cloud. Every
 It is an unofficial client, not made by or affiliated with the T3 Code team or with reMarkable. T3 Code is alpha
 and its API can change: an update of T3 Code can break the app until the app follows.
 
+The code was written with [Claude Code](https://claude.com/claude-code) and tested on the author's own tablet.
+
 The pictures on this page show the screen as it is on the tablet when it lies on its side, as with the
 keyboard: 2160 × 1620, every pixel. Click a picture for its full size. They come from the demo server in this
 repository ([try it without a tablet](#try-it-without-a-tablet)); all chats in them are invented.
