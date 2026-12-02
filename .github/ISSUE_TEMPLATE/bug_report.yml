@@ -1,0 +1,53 @@
+name: Something does not work
+description: The app shows an error, shows wrong data, or does not start.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your token** or your `config.json`. Remove server addresses and chat text that are private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what the screen showed. Give the exact words of an error.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: T3 Paper version
+      description: The name of the zip you installed, or the commit you built.
+      placeholder: t3paper-0.1.1-arm64.zip
+    validations:
+      required: true
+  - type: input
+    id: t3
+    attributes:
+      label: T3 Code version
+      description: On the computer that runs T3 Code, `t3 --version`.
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Tablet and OS version
+      description: Settings, Help, About.
+      placeholder: reMarkable Paper Pro, 3.27.3
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: What the self-check prints
+      description: |
+        On the tablet: `/home/root/xovi/exthome/appload/t3paper/backend/entry --check`.
+        It prints no token and no chat. Remove your server's address if it is private.
+      render: text
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you send
+      options:
+        - label: This report holds no token and no private text.
+          required: true

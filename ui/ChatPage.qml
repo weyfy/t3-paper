@@ -343,16 +343,21 @@ Item {
                 width: Math.round(parent.width - 2 * x)
                 height: Math.round(92 * page.u)
                 Row {
+                    id: barRow
                     anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                     anchors.right: pager.left; anchors.rightMargin: Math.round(20 * page.u)
                     spacing: Math.round(20 * page.u)
                     clip: true
-                    ModelMark { height: Math.round(42 * page.u); anchors.verticalCenter: parent.verticalCenter; provider: page.chat ? page.chat.provider || "" : "" }
+                    ModelMark { id: barMark; height: Math.round(42 * page.u); anchors.verticalCenter: parent.verticalCenter; provider: page.chat ? page.chat.provider || "" : "" }
                     Text {
                         // Sharp on e-ink: hinted glyphs on whole pixels, no grey anti-aliased edges.
                         renderType: Text.NativeRendering; antialiasing: false; font.hintingPreference: Font.PreferFullHinting
                         anchors.verticalCenter: parent.verticalCenter
-                        width: Math.round(Math.min(implicitWidth, 340 * page.u)); elide: Text.ElideRight
+                        // All the room the row has beside the mark and the two switches (wide on a screen on its
+                        // side); on a narrow screen at least the old 340 units, cut with "…".
+                        width: Math.round(Math.min(implicitWidth, Math.max(340 * page.u, barRow.width - barMark.width
+                               - (planToggle.visible ? planToggle.width : 0) - (accessChip.visible ? accessChip.width : 0) - 3 * barRow.spacing)))
+                        elide: Text.ElideRight
                         font.family: Theme.sans; font.pixelSize: Math.round(Theme.type28 * page.u); font.bold: true
                         text: page.chat && page.chat.model ? page.chat.model : ""
                     }

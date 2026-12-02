@@ -25,7 +25,8 @@ QtObject {
     readonly property int type48: 48
     readonly property int type56: 56
     function html(value) { return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") }
-    function counts(plus, minus) { return " <b><font color='" + green + "'>+" + (plus || 0) + "</font> <font color='" + red + "'>−" + (minus || 0) + "</font></b>" }
+    // The changed lines of a working tree; nothing for a clean tree or while the numbers are not read yet.
+    function counts(plus, minus) { return !plus && !minus ? "" : " <b><font color='" + green + "'>+" + (plus || 0) + "</font> <font color='" + red + "'>−" + (minus || 0) + "</font></b>" }
     // AppLoad paints at 1620px; its 810px emulator downsamples by two.
     readonly property int line: 2
     readonly property int outline: 4

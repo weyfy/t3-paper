@@ -32,8 +32,9 @@ Item {
         MouseArea { anchors.fill: parent }
         Column {
             id: col
-            x: Math.round(0); y: Math.round(12 * m.u)
-            width: Math.round(parent.width)
+            // Inside the frame: a row over the full width would cover the frame's sides.
+            x: box.border.width; y: Math.round(12 * m.u)
+            width: Math.round(parent.width - 2 * x)
             Repeater {
                 model: m.modes
                 Rectangle {
@@ -42,21 +43,29 @@ Item {
                     width: Math.round(col.width)
                     height: Math.round(96 * m.u)
                     color: rowArea.pressed ? Theme.ink : Theme.paper
+                    // The current mode: a drawn dot, not a glyph (the tablet's fonts have no check mark).
+                    Rectangle {
+                        visible: parent.on
+                        width: Math.round(18 * m.u); height: width; radius: Math.round(width / 2); antialiasing: false
+                        x: Math.round(30 * m.u); y: Math.round(inner.y + label.height / 2 - height / 2)
+                        color: rowArea.pressed ? Theme.paper : Theme.ink
+                    }
                     Column {
+                        id: inner
                         anchors.verticalCenter: parent.verticalCenter
-                        x: Math.round(30 * m.u)
-                        width: Math.round(parent.width - 2 * x)
+                        x: Math.round(66 * m.u)
+                        width: Math.round(parent.width - x - 30 * m.u)
                         Text {
+                            id: label
                             // Sharp on e-ink: hinted glyphs on whole pixels, no grey anti-aliased edges.
                             renderType: Text.NativeRendering; antialiasing: false; font.hintingPreference: Font.PreferFullHinting
                             font.family: Theme.sans; font.pixelSize: Math.round(Theme.type32 * m.u); font.bold: true
                             color: rowArea.pressed ? Theme.paper : Theme.ink
-                            text: (parent.parent.on ? "✓ " : "    ") + modelData.label
+                            text: modelData.label
                         }
                         Text {
                             // Sharp on e-ink: hinted glyphs on whole pixels, no grey anti-aliased edges.
                             renderType: Text.NativeRendering; antialiasing: false; font.hintingPreference: Font.PreferFullHinting
-                            x: Math.round(40 * m.u)
                             font.family: Theme.sans; font.pixelSize: Math.round(Theme.type26 * m.u)
                             color: rowArea.pressed ? Theme.paper : Theme.ink
                             text: modelData.detail

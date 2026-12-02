@@ -77,6 +77,7 @@ type usageAccount struct {
 
 type usageGroup struct {
 	Name     string         `json:"name"`
+	Provider string         `json:"provider"` // claude | codex | the driver: the screen's mark and bar colour
 	Windows  []usagePool    `json:"windows"`
 	Accounts []usageAccount `json:"accounts"`
 }
@@ -84,6 +85,18 @@ type usageGroup struct {
 var kindOrder = map[string]int{"session": 0, "weekly": 1, "monthly": 2, "other": 3}
 
 var driverNames = map[string]string{"claudeAgent": "Claude", "codex": "Codex", "cursor": "Cursor", "grok": "Grok", "opencode": "OpenCode", "antigravity": "Antigravity"}
+
+// usageProvider: the key the screen picks the provider's mark and colour by (as providerOf for chats).
+func usageProvider(driver string) string {
+	d := strings.ToLower(driver)
+	switch {
+	case strings.Contains(d, "claude"):
+		return "claude"
+	case strings.Contains(d, "codex"):
+		return "codex"
+	}
+	return "other"
+}
 
 type usageAcct struct {
 	driver, name, email, plan string
@@ -142,7 +155,7 @@ func usageView(cfg *usageConfig, now time.Time) []usageGroup {
 			}
 			i = len(groups)
 			byDriver[a.driver] = i
-			groups = append(groups, usageGroup{Name: name})
+			groups = append(groups, usageGroup{Name: name, Provider: usageProvider(a.driver)})
 			pools[a.driver] = map[string][]usageWindow{}
 		}
 		acc := usageAccount{Name: a.name, Plan: a.plan}

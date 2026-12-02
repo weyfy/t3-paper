@@ -256,6 +256,23 @@ func TestWorkTurnsAndStale(t *testing.T) {
 	a.chatID = "new"
 	a.view = "work"
 	a.workEmit("old", outDiff, nil)
-	a.work.gitAt = time.Now()
+	a.work.gitAt, a.work.gitID = time.Now(), "new"
 	a.tickGit("new") // No call within the 30-second window.
+}
+
+func TestGitDuePerChat(t *testing.T) {
+	a := newApp(newClient(config{URL: "http://127.0.0.1:1"}), func(uint32, any) {})
+	if !a.gitDue("one") {
+		t.Fatal("the first reading of a chat is due")
+	}
+	if a.gitDue("one") {
+		t.Fatal("the same chat is not due again within 30 seconds")
+	}
+	if !a.gitDue("two") {
+		t.Fatal("another chat is due at once")
+	}
+	a.work.gitAt = time.Now().Add(-31 * time.Second)
+	if !a.gitDue("two") {
+		t.Fatal("due again after 30 seconds")
+	}
 }

@@ -31,7 +31,7 @@ func TestUsageView(t *testing.T) {
 		t.Fatal(err)
 	}
 	g := usageView(&cfg, now)
-	if len(g) != 2 || g[0].Name != "Claude" || g[1].Name != "Codex" {
+	if len(g) != 2 || g[0].Name != "Claude" || g[1].Name != "Codex" || g[0].Provider != "claude" || g[1].Provider != "codex" {
 		t.Fatalf("groups: %+v", g)
 	}
 	c := g[0]

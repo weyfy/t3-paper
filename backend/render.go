@@ -44,6 +44,7 @@ func markdownHTML(text string) string {
 	s = reLink.ReplaceAllString(s, "<a>") // links are shown, not followed
 	s = strings.ReplaceAll(s, "<table>", `<table border="1" cellspacing="0" cellpadding="8">`)
 	s = strings.ReplaceAll(s, "<pre>", `<pre style="white-space: pre-wrap">`)
+	s = strings.ReplaceAll(s, "\n</code></pre>", "</code></pre>") // the block's last line break shows as an empty line
 	return s + note
 }
 

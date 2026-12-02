@@ -99,7 +99,7 @@ APP_ID=t3work ./install.sh --key              # copies ~/.config/t3work/config.j
 ```
 ./build.sh test  # go vet and go test; local fixtures only
 ./build.sh pc && tools/emulate.sh start && tools/emulate.sh shot chats   # /tmp/t3paper-emu/chats.png
-tools/emulate.sh click X Y  # coordinates at half size
+tools/emulate.sh click X Y  # the picture's coordinates
 tools/emulate.sh type "TEXT"
 tools/emulate.sh log
 tools/emulate.sh stop
@@ -112,6 +112,13 @@ To run the emulator against another settings folder:
 T3PAPER_CONFIG_DIR="$HOME/.config/t3work" tools/emulate.sh start
 ```
 
+The emulator's screen lies on its side, as the tablet does with its keyboard, at half size: 1080x810.
+`T3PAPER_ORIENTATION=portrait` gives the upright screen (810x1080). `T3PAPER_SCALE=1` gives the tablet's full
+size (2160x1620 or 1620x2160): every pixel as on the device. At half size the emulator drops every second
+pixel, so thin strokes break; judge type and lines at full size only. The app has no orientation code of its
+own: it fills the view AppLoad gives it, and its unit follows the view's size (`u` in `ui/main.qml`).
+All of these are read when the emulator starts.
+
 `T3PAPER_SHOTS` selects the screenshot directory; `T3PAPER_EMULATOR_NAME` selects a separate
 container for concurrent checks (use the same name on every emulator command); two emulators at the same
 time also need two `T3PAPER_DISPLAY` numbers.
@@ -121,7 +128,7 @@ contain invented text only; see `backend/testdata/CONTEXT.md`. `./build.sh test`
 
 The emulator uses the tablet's own fonts when available, copied once to `~/.cache/t3paper-fonts`
 (`/usr/share/fonts/ttf/noto` from the tablet), so a missing glyph shows as on the device.
-Those fonts have ▲ ▼ ‹ · … but not ✓ ✕ ★; the screen uses only the first set.
+Those fonts have ▲ ▼ ‹ · … but not ✓ ✕ ★; the screen uses only the first set (the access menu draws its mark).
 If that cache is absent, the emulator reports that it is using the image's Noto fonts;
 that checks layout and interactions but does not verify exact tablet font rendering.
 `T3PAPER_FONTS` can point to an existing font cache. No tablet connection is needed for emulation.
@@ -141,9 +148,10 @@ the chat menu pins, settles, renames and removes. All its text is invented (`bac
 tools/emulate.sh demo        # the demo server on 127.0.0.1:37730 (T3PAPER_DEMO_PORT) and the app against it
 ```
 
-The README's pictures: `tools/emulate.sh demo`, open the page with `tools/emulate.sh click X Y`, then
-`tools/emulate.sh shot NAME`, and copy the file to `docs/screenshots/`. They show the image's Noto fonts, not
-the tablet's.
+The README's pictures: `T3PAPER_SCALE=1 tools/emulate.sh demo` (full size, on its side), open the page with
+`tools/emulate.sh click X Y`, then `tools/emulate.sh shot NAME`, and copy the file to `docs/screenshots/`.
+They are PNG without loss, 2160x1620. They show the image's Noto fonts where the app's own fonts lack a glyph,
+not the tablet's.
 
 ## Bundled design assets
 
@@ -155,3 +163,5 @@ All three families use SIL Open Font License 1.1; licence texts ship in `ui/font
 - Source Serif 4, 4.005R: https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip (`TTF`).
 - Claude and OpenAI marks: Simple Icons 16.37.0, CC0, supplied SVG paths.
   `ModelMark.qml` thresholds their coverage to exact clay or black pixels. Unknown providers use a square.
+- Colour says one thing each: clay is Claude (its mark and its plan bars), black is Codex and every other
+  provider, blue is "working", amber is "needs you", green and red are done and failed, added and removed.

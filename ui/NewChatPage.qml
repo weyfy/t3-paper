@@ -163,7 +163,8 @@ Item {
                 id: first
                 wrapMode: TextEdit.Wrap
                 textFormat: TextEdit.PlainText
-                font.family: Theme.sans; font.pixelSize: Math.round(Theme.type38 * page.u)
+                // The same type and frame as the chat's writing box.
+                font.family: Theme.serif; font.pixelSize: Math.round(Theme.type42 * page.u)
                 // Controls' built-in placeholder uses antialiasing; draw a native glyph layer instead.
                     Text {
                         visible: parent.text.length === 0
@@ -182,8 +183,8 @@ Item {
                         if (start.enabled) start.clicked()
                     }
                 }
-                background: Rectangle { border.width: Math.round(Theme.line); border.color: Theme.ink; radius: Math.round(10 * page.u); antialiasing: false }
-                leftPadding: Math.round(20 * page.u); rightPadding: Math.round(20 * page.u); topPadding: Math.round(16 * page.u); bottomPadding: Math.round(16 * page.u)
+                background: Rectangle { border.width: Theme.outline; border.color: Theme.ink; radius: Math.round(28 * page.u); antialiasing: false }
+                leftPadding: Math.round(30 * page.u); rightPadding: Math.round(30 * page.u); topPadding: Math.round(22 * page.u); bottomPadding: Math.round(22 * page.u)
             }
         }
         Btn {

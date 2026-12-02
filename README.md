@@ -4,8 +4,7 @@
 e-ink, write to them, answer their approvals and questions, and look at the diff, away from the computer screen.
 
 <p>
-  <img src="docs/screenshots/chats.png" width="49%" alt="The chat list: pinned and active chats with their state">
-  <img src="docs/screenshots/chat.png" width="49%" alt="An open chat with a running turn">
+  <img src="docs/screenshots/chats.png" width="100%" alt="The chat list: pinned and active chats with their state">
 </p>
 
 T3 Paper is an app for [AppLoad](https://github.com/asivery/rm-appload). It talks to the T3 Code server that
@@ -14,8 +13,9 @@ already runs on your computer; it needs no server of its own and no cloud. Every
 It is an unofficial client, not made by or affiliated with the T3 Code team or with reMarkable. T3 Code is alpha
 and its API can change: an update of T3 Code can break the app until the app follows.
 
-The pictures on this page come from the demo server in this repository
-([try it without a tablet](#try-it-without-a-tablet)). All chats in them are invented.
+The pictures on this page show the screen as it is on the tablet when it lies on its side, as with the
+keyboard: 2160 × 1620, every pixel. Click a picture for its full size. They come from the demo server in this
+repository ([try it without a tablet](#try-it-without-a-tablet)); all chats in them are invented.
 
 ## What it does
 
@@ -41,14 +41,19 @@ The pictures on this page come from the demo server in this repository
 Not in it: images and the browser preview. Those stay in T3 Code on a computer.
 
 <p>
-  <img src="docs/screenshots/approval.png" width="32%" alt="An approval card: Run a command? Approve, Always allow this session, Decline">
-  <img src="docs/screenshots/question.png" width="32%" alt="A question card with two questions and their options">
-  <img src="docs/screenshots/diff.png" width="32%" alt="The diff of a chat with added and removed lines">
+  <img src="docs/screenshots/chat.png" width="100%" alt="An open chat with a running turn">
 </p>
 <p>
-  <img src="docs/screenshots/terminal.png" width="32%" alt="The terminal page with its key bar">
-  <img src="docs/screenshots/usage.png" width="32%" alt="Plan usage: the share of each plan that is left">
-  <img src="docs/screenshots/keys.png" width="32%" alt="The chat list with the keys printed on the buttons">
+  <img src="docs/screenshots/approval.png" width="49%" alt="An approval card: Run a command? Approve, Always allow this session, Decline">
+  <img src="docs/screenshots/question.png" width="49%" alt="A question card with two questions and their options">
+</p>
+<p>
+  <img src="docs/screenshots/diff.png" width="49%" alt="The diff of a chat with added and removed lines">
+  <img src="docs/screenshots/terminal.png" width="49%" alt="The terminal page with its key bar">
+</p>
+<p>
+  <img src="docs/screenshots/usage.png" width="49%" alt="Plan usage: the share of each plan that is left, in the provider's colour">
+  <img src="docs/screenshots/keys.png" width="49%" alt="The chat list with the keys printed on the buttons">
 </p>
 
 ## What you need
@@ -186,9 +191,12 @@ AppLoad's emulator for the screen:
 ./build.sh pc && ./build.sh demo
 tools/emulate.sh demo                 # starts the demo server and the app
 tools/emulate.sh shot chats           # a picture of the screen: /tmp/t3paper-emu/chats.png
-tools/emulate.sh click 300 235        # a tap, in the picture's coordinates
+tools/emulate.sh click 300 255        # a tap, in the picture's coordinates: opens the second chat
 tools/emulate.sh stop
 ```
+
+The screen lies on its side at half size (1080 × 810). `T3PAPER_SCALE=1 tools/emulate.sh demo` gives the
+tablet's full size, and `T3PAPER_ORIENTATION=portrait` the upright screen.
 
 The demo answers what you do: a message gets a reply, an approval closes its card, a new chat appears in the
 list. `tools/emulate.sh start` runs the app against your own T3 Code server
@@ -203,7 +211,7 @@ list. `tools/emulate.sh start` runs the app against your own T3 Code server
 ```
 
 How the app is made, its files, the emulator and the tests: [docs/development.md](docs/development.md).
-Issues and pull requests are welcome.
+Issues and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) says what a report needs.
 
 ## Licences
 

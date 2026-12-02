@@ -8,8 +8,9 @@ Item {
     readonly property bool moving: visible && activity.running
     readonly property int cellWidth: Math.ceil(cellMeasure.implicitWidth)
     readonly property int cellHeight: Math.ceil(cellMeasure.implicitHeight)
-    readonly property int cols: Math.max(2, Math.floor((display.width - 8) / cellWidth))
-    readonly property int rows: Math.max(2, Math.floor((display.height - 8) / cellHeight))
+    readonly property int pad: Math.round(14 * u) // between the frame and the text
+    readonly property int cols: Math.max(2, Math.floor((display.width - 2 * pad) / cellWidth))
+    readonly property int rows: Math.max(2, Math.floor((display.height - 2 * pad) / cellHeight))
     function open() {
         screen = { rows: [], cursorRow: -1, cursorCol: -1, status: "connecting", cwd: "" }
         command.text = ""
@@ -51,7 +52,7 @@ Item {
         focus: page.visible
         MouseArea { anchors.fill: parent; onClicked: display.forceActiveFocus() }
         Column {
-            x: 4; y: 4
+            x: page.pad; y: page.pad
             Repeater {
                 model: page.screen.rows || []
                 Row {
@@ -78,8 +79,8 @@ Item {
 
         Rectangle {
             visible: page.screen.cursorRow >= 0 && page.screen.cursorCol >= 0
-            x: Math.round(4 + page.screen.cursorCol * page.cellWidth)
-            y: Math.round(4 + page.screen.cursorRow * page.cellHeight)
+            x: Math.round(page.pad + page.screen.cursorCol * page.cellWidth)
+            y: Math.round(page.pad + page.screen.cursorRow * page.cellHeight)
             width: Math.round(page.cellWidth); height: Math.round(page.cellHeight)
             color: Theme.ink
             Text {
@@ -124,7 +125,7 @@ Item {
         Row {
             spacing: Math.round(16 * page.u)
             Text {
-                width: Math.round(Math.max(100 * page.u, controls.width - 450 * page.u))
+                width: Math.round(Math.max(100 * page.u, controls.width - restartBtn.width - clearBtn.width - 2 * parent.spacing)) // the buttons end at the right edge
                 anchors.verticalCenter: parent.verticalCenter
                 font.bold: true
                 color: page.screen.status === "running" ? Theme.green : Theme.red
@@ -132,8 +133,8 @@ Item {
                 font.family: Theme.sans; font.pixelSize: Math.max(Theme.colourText, Math.round(Theme.type32 * page.u))
                 renderType: Text.NativeRendering; antialiasing: false; font.hintingPreference: Font.PreferFullHinting
             }
-            Btn { u: page.u; text: "Restart"; onClicked: { page.app.send(19, {what:"restart"}); display.forceActiveFocus() } }
-            Btn { u: page.u; text: "Clear"; onClicked: { page.app.send(19, {what:"clear"}); display.forceActiveFocus() } }
+            Btn { id: restartBtn; u: page.u; text: "Restart"; onClicked: { page.app.send(19, {what:"restart"}); display.forceActiveFocus() } }
+            Btn { id: clearBtn; u: page.u; text: "Clear"; onClicked: { page.app.send(19, {what:"clear"}); display.forceActiveFocus() } }
         }
         Row {
             spacing: Math.round(12 * page.u)

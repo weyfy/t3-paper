@@ -39,3 +39,10 @@ func TestPlainHTMLEscapingAndClip(t *testing.T) {
 		}
 	}
 }
+
+func TestCodeBlockHasNoEmptyLastLine(t *testing.T) {
+	out := markdownHTML("```\n$ pytest\n4 passed\n```\n\nNext.")
+	if strings.Contains(out, "\n</code></pre>") || !strings.Contains(out, "4 passed</code></pre>") {
+		t.Fatal(out)
+	}
+}

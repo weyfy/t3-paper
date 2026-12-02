@@ -135,13 +135,16 @@ Rectangle {
                     width: Math.round(parent.width)
                     wrapMode: TextEdit.Wrap
                     font.family: Theme.sans; font.pixelSize: Math.round(Theme.type34 * card.u)
+                    // As roomy as an option above it, so a finger finds it and the text does not touch the frame.
+                    leftPadding: Math.round(30 * card.u); rightPadding: Math.round(30 * card.u)
+                    topPadding: Math.round(20 * card.u); bottomPadding: Math.round(20 * card.u)
                     // Controls' built-in placeholder uses antialiasing; draw a native glyph layer instead.
                     Text {
                         visible: parent.text.length === 0
                         x: Math.round(parent.leftPadding); y: Math.round(parent.topPadding)
                         width: Math.round(parent.width - parent.leftPadding - parent.rightPadding)
                         text: "Or type your own answer"
-                        font.family: Theme.serif; font.pixelSize: parent.font.pixelSize
+                        font.family: Theme.sans; font.pixelSize: parent.font.pixelSize; font.italic: true
                         color: Theme.ink
                         renderType: Text.NativeRendering; antialiasing: false; font.hintingPreference: Font.PreferFullHinting
                     }

@@ -36,6 +36,7 @@ type workState struct {
 	turns int
 	turn  int
 	gitAt time.Time // guarded by app.mu
+	gitID string    // the chat the last git reading was for; guarded by app.mu
 }
 
 var hunkHeader = regexp.MustCompile(`^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@`)
@@ -260,14 +261,20 @@ func (a *app) refreshGit(id string) error {
 	a.workEmit(id, outGit, s.summary())
 	return nil
 }
-func (a *app) tickGit(id string) {
+
+// gitDue: a git reading for this chat is due. Every 30 seconds for the open chat; at once for another chat,
+// so its header does not show the numbers as missing for the rest of the first chat's 30 seconds.
+func (a *app) gitDue(id string) bool {
 	a.mu.Lock()
-	due := time.Since(a.work.gitAt) >= 30*time.Second
+	defer a.mu.Unlock()
+	due := a.work.gitID != id || time.Since(a.work.gitAt) >= 30*time.Second
 	if due {
-		a.work.gitAt = time.Now()
+		a.work.gitAt, a.work.gitID = time.Now(), id
 	}
-	a.mu.Unlock()
-	if due {
+	return due
+}
+func (a *app) tickGit(id string) {
+	if a.gitDue(id) {
 		go func() {
 			if err := a.refreshGit(id); err != nil {
 				fmt.Fprintln(os.Stderr, "git summary:", err)

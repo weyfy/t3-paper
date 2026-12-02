@@ -48,29 +48,37 @@ Item {
             Repeater {
                 model: page.app.usage
                 delegate: Column {
+                    id: group
                     required property var modelData
+                    // The bar has the provider's colour, as its mark has: clay for Claude, ink for the others.
+                    readonly property color ink: modelData.provider === "claude" ? Theme.clay : Theme.ink
                     width: Math.round(col.width)
                     spacing: Math.round(20 * page.u)
 
-                    Text {
-
-                        // Sharp on e-ink: hinted glyphs on whole pixels, no grey anti-aliased edges.
-
-                        renderType: Text.NativeRendering; antialiasing: false; font.hintingPreference: Font.PreferFullHinting
-                        font.family: Theme.sans; font.pixelSize: Math.round(Theme.type48 * page.u); font.bold: true
-                        text: modelData.name
+                    Row {
+                        spacing: Math.round(18 * page.u)
+                        ModelMark { height: Math.round(50 * page.u); anchors.verticalCenter: parent.verticalCenter; provider: group.modelData.provider || "" }
+                        Text {
+                            // Sharp on e-ink: hinted glyphs on whole pixels, no grey anti-aliased edges.
+                            renderType: Text.NativeRendering; antialiasing: false; font.hintingPreference: Font.PreferFullHinting
+                            anchors.verticalCenter: parent.verticalCenter
+                            font.family: Theme.sans; font.pixelSize: Math.round(Theme.type48 * page.u); font.bold: true
+                            text: group.modelData.name
+                        }
                     }
                     Text {
+                        // The pooled line says something only when there is more than one account.
                         // Sharp on e-ink: hinted glyphs on whole pixels, no grey anti-aliased edges.
                         renderType: Text.NativeRendering; antialiasing: false; font.hintingPreference: Font.PreferFullHinting
+                        visible: group.modelData.accounts.length > 1
                         width: Math.round(parent.width); wrapMode: Text.Wrap
                         font.family: Theme.sans; font.pixelSize: Math.round(Theme.type32 * page.u); color: Theme.ink
-                        text: "All " + modelData.accounts.length + " together: "
-                              + modelData.windows.map(w => w.label + " " + w.left + "%").join(" · ") + " left"
+                        text: "All " + group.modelData.accounts.length + " together: "
+                              + group.modelData.windows.map(w => w.label + " " + w.left + "%").join(" · ") + " left"
                     }
 
                     Repeater {
-                        model: modelData.accounts
+                        model: group.modelData.accounts
                         delegate: Rectangle {
                             required property var modelData
                             width: Math.round(col.width)
@@ -85,6 +93,7 @@ Item {
                                 Text {
                                     // Sharp on e-ink: hinted glyphs on whole pixels, no grey anti-aliased edges.
                                     renderType: Text.NativeRendering; antialiasing: false; font.hintingPreference: Font.PreferFullHinting
+                                    visible: modelData.name !== "" && modelData.name !== group.modelData.name // not the provider's name twice
                                     width: Math.round(parent.width); elide: Text.ElideRight
                                     font.family: Theme.sans; font.pixelSize: Math.round(Theme.type40 * page.u); font.bold: true
                                     text: modelData.name
@@ -111,9 +120,9 @@ Item {
                                         }
                                         Rectangle { // the share left, as a bar
                                             anchors.verticalCenter: parent.verticalCenter
-                                            width: Math.round(300 * page.u); height: Math.round(44 * page.u)
+                                            width: Math.round(Math.max(300 * page.u, Math.min(card.width * 0.4, 800 * page.u))); height: Math.round(44 * page.u)
                                             border.width: Math.round(Theme.line); border.color: Theme.ink
-                                            Rectangle { x: Math.round(6 * page.u); y: Math.round(6 * page.u); height: Math.round(parent.height - 12 * page.u); color: Theme.blue
+                                            Rectangle { x: Math.round(6 * page.u); y: Math.round(6 * page.u); height: Math.round(parent.height - 12 * page.u); color: group.ink
                                                 width: Math.round(Math.max(0, (parent.width - 12 * page.u) * modelData.left / 100))}
                                         }
                                         Column {
