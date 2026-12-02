@@ -55,7 +55,9 @@ Not in it: images and the browser preview. Those stay in T3 Code on a computer.
 
 - A **reMarkable Paper Pro** with developer mode and SSH. Tested on OS 3.27.3. Turning developer mode on
   erases the tablet (factory reset), so sync your notebooks first.
-- **xovi with AppLoad** on the tablet: [how to install them](https://xovi.bearblog.dev/appload).
+- **xovi with AppLoad** on the tablet: [xovi](https://github.com/asivery/xovi), its extension
+  [qt-resource-rebuilder](https://github.com/asivery/rm-xovi-extensions) and
+  [AppLoad](https://github.com/asivery/rm-appload), which needs both. Each project's page says how to install it.
 - A **T3 Code server** that the tablet can reach over the network. Tested with protocol v2 (T3 Code 0.1.2) and
   the older protocol v1.
 
